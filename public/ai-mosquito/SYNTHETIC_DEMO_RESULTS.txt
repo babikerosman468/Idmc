@@ -1,0 +1,15 @@
+AI-MOSQUITO SYNTHETIC-ONLY BENCHMARK
+=============================================
+Artificially generated data only; no WHO or surveillance records.
+Assays: 1200
+Studies: 30
+Training studies: 24
+Held-out studies: 6
+Train assays: 960
+Test assays: 240
+Trees: 100
+Weighted MAE: 0.058709
+Weighted RMSE: 0.071142
+Weighted log-loss: 0.462857
+Weighted Brier: 0.005061
+This tests software on a known artificial signal; it is not real-world validation.

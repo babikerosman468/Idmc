@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-MOSQUITO Synthetic Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--p:#142238;--line:#30435e;--txt:#eaf1fb;--muted:#a9bad0;--a:#55c2b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui;padding:20px}
+main{max-width:1200px;margin:auto}header,.box,.card{background:var(--p);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:14px}
+h1{margin:4px 0;font-size:clamp(25px,4vw,38px)}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.badge{color:#ffd88a;border:1px solid #876b3c;border-radius:20px;padding:4px 9px;font-size:12px;display:inline-block}
+.uploads,.cards,.grid,.filters{display:grid;gap:12px}.uploads{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(4,1fr);margin:14px 0}.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:repeat(3,1fr)}
+.card strong{display:block;font-size:26px;margin-top:5px}.card span{font-size:12px;color:var(--muted)}
+input,select{width:100%;padding:10px;background:#0b1729;color:var(--txt);border:1px solid var(--line);border-radius:8px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+canvas{width:100%;height:300px;background:#0b1729;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.tablewrap{overflow:auto;max-height:350px}.metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.note{border-left:3px solid #e5b85f;padding:10px 12px;background:#332a1b;color:#f1dfbd;font-size:13px}
+#status{color:var(--a);font-size:13px;margin-top:10px}
+@media(max-width:750px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:500px){.uploads,.filters{grid-template-columns:1fr}}
+</style>
+<main>
+<header><div class="muted">COMPUTATIONAL VECTOR-CONTROL RESEARCH • PROTOTYPE</div><h1>AI-MOSQUITO</h1><p class="muted">Synthetic insecticide-susceptibility modelling and decision-support demonstrator.</p><span class="badge">SYNTHETIC DATA ONLY — NOT FOR OPERATIONAL USE</span></header>
+<section class="box"><h2>1. Load benchmark CSV files</h2><p class="muted">Select the two files created by ai_mosquito_synthetic_demo.py. Files are processed locally in this browser; nothing is uploaded.</p><div class="uploads"><div><label>Assay dataset CSV</label><input id="dataFile" type="file" accept=".csv"></div><div><label>Held-out predictions CSV</label><input id="predFile" type="file" accept=".csv"></div></div><div id="status">Waiting for files.</div></section>
+<section class="cards"><div class="card"><span>SYNTHETIC ASSAYS</span><strong id="assays">—</strong></div><div class="card"><span>STUDIES</span><strong id="studies">—</strong></div><div class="card"><span>HELD-OUT PREDICTIONS</span><strong id="tests">—</strong></div><div class="card"><span>WEIGHTED MAE</span><strong id="mae">—</strong></div></section>
+<section class="box"><h2>2. Explore held-out predictions</h2><div class="filters"><div><label>Species</label><select id="species"><option value="">All species</option></select></div><div><label>Insecticide</label><select id="insect"><option value="">All insecticides</option></select></div><div><label>Held-out study</label><select id="study"><option value="">All studies</option></select></div></div><canvas id="plot" width="1000" height="360"></canvas><p class="muted">Observed mortality (%) on horizontal axis; predicted mortality (%) on vertical axis. Dashed diagonal indicates perfect agreement.</p></section>
+<section class="grid"><div class="box"><h2>3. Test-set performance</h2><div id="metrics" class="muted">Load both CSV files to calculate metrics.</div><p class="note">These metrics describe six synthetic studies withheld from training. They do not establish performance on real mosquito populations.</p></div>
+<div class="box"><h2>4. Synthetic screening scenario</h2><p class="muted">Adjust an illustrative predicted-mortality threshold. This is not a WHO classification or insecticide recommendation.</p><label>Teaching threshold: <b id="thval">80%</b></label><input id="threshold" type="range" min="40" max="99" value="80"><div class="metric"><span>Below threshold</span><b id="below">—</b></div><div class="metric"><span>At/above threshold</span><b id="above">—</b></div><div class="metric"><span>Filtered assays</span><b id="filtered">—</b></div><p class="muted">Below threshold means only that predicted mortality falls below the selected teaching value. It is not a resistance diagnosis.</p></div></section>
+<section class="box"><h2>5. Held-out assay records</h2><div class="tablewrap"><table><thead><tr><th>Study</th><th>Species</th><th>Insecticide</th><th>Observed</th><th>Predicted</th><th>Tested</th><th>Residual</th></tr></thead><tbody id="tbody"><tr><td colspan="7">No predictions loaded.</td></tr></tbody></table></div></section>
+<section class="grid"><div class="box"><h2>6. Uncertainty and evidence limits</h2><div id="uncertainty" class="muted">No metrics available.</div><p class="muted">The current export contains point predictions, not per-tree distributions or calibrated prediction intervals. This dashboard does not invent confidence intervals. Aggregate errors are not individual-assay confidence intervals.</p></div><div class="box"><h2>7. Intended use</h2><p class="muted">The data are artificially generated with a deliberately constructed signal and artificial study effects. This prototype tests data loading, filtering, prediction display and scenario exploration.</p><p class="muted">It does not establish biological validity, resistance status, geographic applicability, or suitability for selecting insecticides. Real-world use requires appropriate surveillance, external validation, protocol-specific interpretation, uncertainty assessment and public-health expert review.</p></div></section>
+<p class="muted" style="text-align:center">AI-MOSQUITO • Synthetic research demonstrator • Local browser processing</p>
+</main>
+<script src="/ai-mosquito/dashboard.js" defer></script>
