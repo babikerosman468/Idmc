@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-MOSQUITO | RF vs LR Comparison</title>
+
+<style>
+:root{
+ --bg:#0b1422;
+ --panel:#142238;
+ --line:#30435e;
+ --txt:#eaf1fb;
+ --muted:#a9bad0;
+ --green:#55c2b5;
+ --gold:#e5b85f;
+ --red:#b86b70;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:var(--bg);color:var(--txt);
+ font:15px system-ui;
+}
+main{max-width:1100px;margin:auto}
+header,.box{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:20px;margin-bottom:16px;
+}
+h1{font-size:clamp(25px,4vw,38px);margin:8px 0}
+h2{font-size:19px;color:var(--green)}
+h3{font-size:16px;color:var(--gold)}
+p,.muted{color:var(--muted);line-height:1.65}
+.badge{
+ display:inline-block;padding:5px 11px;
+ border:1px solid var(--gold);
+ border-radius:20px;color:var(--gold);
+ font-size:12px;
+}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.button{
+ display:inline-block;padding:11px 16px;
+ margin:7px 7px 7px 0;
+ background:#203a50;border:1px solid var(--green);
+ border-radius:8px;color:white;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{
+ padding:11px 8px;text-align:left;
+ border-bottom:1px solid var(--line);
+}
+th{color:var(--green)}
+.best{color:var(--green);font-weight:bold}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.metric{
+ background:#0b1729;padding:15px;
+ border:1px solid var(--line);border-radius:9px;
+}
+.metric strong{display:block;font-size:23px;margin-top:8px}
+.warning{
+ background:#332a1b;border-left:4px solid var(--gold);
+ padding:13px;color:#f1dfbd;
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .tablewrap{overflow-x:auto}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+ <div class="muted">COMPUTATIONAL VECTOR-CONTROL RESEARCH</div>
+ <h1>AI-MOSQUITO</h1>
+ <h2>Random Forest vs Logistic Regression</h2>
+ <p>
+ Final comparative evaluation of additive Logistic Regression,
+ interaction Logistic Regression and Random Forest.
+ </p>
+ <span class="badge">
+ SYNTHETIC DATA ONLY — NOT FOR OPERATIONAL USE
+ </span>
+ <p>
+ <a class="button" href="/ai-mosquito/">
+ Return to Original RF Dashboard
+ </a>
+ </p>
+</header>
+
+<section class="box">
+<h2>1. Purpose of the comparison</h2>
+
+<p>
+The original AI-MOSQUITO dashboard introduced an early
+Random Forest synthetic demonstrator.
+The subsequent model-comparison module extended this work
+by introducing Logistic Regression and conducting a
+harmonised repeated grouped-validation experiment.
+</p>
+
+<p>
+The final experiment compared three models using identical
+training and held-out study partitions, common predictor
+information and the same evaluation metrics.
+</p>
+</section>
+
+<section class="box">
+<h2>2. Experimental design</h2>
+
+<div class="grid">
+ <div class="metric">
+  <span class="muted">Synthetic assay records</span>
+  <strong>1,200</strong>
+ </div>
+ <div class="metric">
+  <span class="muted">Synthetic studies</span>
+  <strong>30</strong>
+ </div>
+ <div class="metric">
+  <span class="muted">Repeated grouped splits</span>
+  <strong>10</strong>
+ </div>
+</div>
+
+<p>
+Each repetition used 24 studies for training and six complete
+studies for testing. The same test observations were used
+for all three models within each repetition.
+</p>
+
+<p>
+Study identifiers were used for grouping only and were not
+included as model predictors.
+</p>
+</section>
+
+<section class="box">
+<h2>3. Models evaluated</h2>
+
+<h3>Model A — Additive Logistic Regression (LR)</h3>
+<p>
+Grouped-binomial Logistic Regression with a logit link,
+ridge penalty 0.01 and harmonised predictor encoding.
+</p>
+
+<h3>Model B — Interaction Logistic Regression (LR-INT)</h3>
+<p>
+The additive model extended with 12 species–insecticide
+interaction terms. The original additive effects were retained.
+</p>
+
+<h3>Model C — Random Forest (RF)</h3>
+<p>
+100 trees, maximum depth 6, minimum leaf size 8,
+12 candidate split thresholds and study-cluster bootstrap.
+</p>
+</section>
+
+<section class="box">
+<h2>4. Final comparative results</h2>
+
+<p>
+Mean and standard deviation across ten repeated grouped
+holdout experiments. All metrics are weighted by the
+number tested. Lower values indicate better performance.
+</p>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Metric</th>
+<th>Mean</th>
+<th>SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LR</td><td>MAE</td><td>0.048822</td><td>0.007136</td>
+</tr>
+<tr>
+<td>LR</td><td>RMSE</td><td>0.062820</td><td>0.009084</td>
+</tr>
+<tr>
+<td>LR</td><td>Log-loss</td><td>0.478254</td><td>0.020580</td>
+</tr>
+<tr>
+<td>LR</td><td>Brier</td><td>0.004021</td><td>0.001199</td>
+</tr>
+
+<tr>
+<td class="best">LR-INT</td>
+<td class="best">MAE</td>
+<td class="best">0.047868</td>
+<td>0.007583</td>
+</tr>
+<tr>
+<td class="best">LR-INT</td>
+<td class="best">RMSE</td>
+<td class="best">0.061147</td>
+<td>0.009694</td>
+</tr>
+<tr>
+<td class="best">LR-INT</td>
+<td class="best">Log-loss</td>
+<td class="best">0.477728</td>
+<td>0.020567</td>
+</tr>
+<tr>
+<td class="best">LR-INT</td>
+<td class="best">Brier</td>
+<td class="best">0.003824</td>
+<td>0.001248</td>
+</tr>
+
+<tr>
+<td>RF</td><td>MAE</td><td>0.063871</td><td>0.004824</td>
+</tr>
+<tr>
+<td>RF</td><td>RMSE</td><td>0.082262</td><td>0.006905</td>
+</tr>
+<tr>
+<td>RF</td><td>Log-loss</td><td>0.486229</td><td>0.020072</td>
+</tr>
+<tr>
+<td>RF</td><td>Brier</td><td>0.006810</td><td>0.001188</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="box">
+<h2>5. LR-INT improvement over additive LR</h2>
+
+<div class="grid">
+ <div class="metric">
+  <span class="muted">MAE reduction</span>
+  <strong>1.95%</strong>
+ </div>
+ <div class="metric">
+  <span class="muted">RMSE reduction</span>
+  <strong>2.66%</strong>
+ </div>
+ <div class="metric">
+  <span class="muted">Log-loss reduction</span>
+  <strong>0.11%</strong>
+ </div>
+ <div class="metric">
+  <span class="muted">Brier reduction</span>
+  <strong>4.90%</strong>
+ </div>
+</div>
+
+<p>
+LR-INT achieved the lowest mean error across all four
+metrics. Its advantage over additive LR was modest.
+</p>
+</section>
+
+<section class="box">
+<h2>6. Scientific interpretation</h2>
+
+<p>
+The synthetic data generator deliberately incorporated
+species–insecticide interaction effects. The LR-INT model
+was designed to represent such relationships explicitly.
+</p>
+
+<p>
+This provides an educational demonstration of how
+interaction terms can improve model representation when
+the underlying data-generating structure contains
+non-additive effects.
+</p>
+
+<p>
+The result is specific to this synthetic generator and
+the selected model configurations. It does not establish
+that the same interactions occur in real mosquito
+populations.
+</p>
+
+<div class="warning">
+<strong>Important:</strong>
+The standard deviations describe variation across
+overlapping repeated holdout splits. They are not
+confidence intervals, and the repetitions are not
+independent observations.
+</div>
+</section>
+
+<section class="box">
+<h2>7. Relationship to the original RF dashboard</h2>
+
+<p>
+The original dashboard remains the initial RF
+demonstrator. This comparative module is its subsequent
+methodological extension.
+</p>
+
+<p>
+The early RF dashboard uses its original held-out
+prediction file. The final comparison uses a harmonised
+repeated-validation design. Therefore, their reported
+metrics should not be treated as directly interchangeable.
+</p>
+
+<a class="button" href="/ai-mosquito/">
+ Open Original RF Dashboard
+</a>
+
+<a class="button" href="/ai-mosquito/FINAL_INTERACTION_REPORT.txt">
+ Download Final Comparison Report
+</a>
+</section>
+
+<section class="box">
+<h2>8. Limitations and responsible use</h2>
+
+<ul class="muted">
+<li>All records in this comparison were synthetically generated.</li>
+<li>No WHO or field surveillance data were used.</li>
+<li>No biological resistance status was established.</li>
+<li>No external biological validation was performed.</li>
+<li>No operational insecticide recommendations can be made.</li>
+<li>Real-world use requires current surveillance evidence,
+external validation, uncertainty assessment and expert review.</li>
+</ul>
+
+<div class="warning">
+<strong>SYNTHETIC DATA ONLY — NOT FOR OPERATIONAL USE</strong>
+</div>
+</section>
+
+<footer class="muted" style="text-align:center;padding:15px">
+AI-MOSQUITO | Final synthetic model-comparison module
+</footer>
+
+</main>
+</body>
+</html>

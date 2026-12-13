@@ -1,0 +1,50 @@
+AI-MOSQUITO: FINAL LR, LR-INT AND RF COMPARISON
+SYNTHETIC DATA ONLY — NOT FOR OPERATIONAL USE
+
+Experimental design
+-------------------
+Synthetic assays: 1,200
+Synthetic studies: 30
+Repeated splits: 10
+Held-out studies per split: 6
+Training assays per split: 960
+Held-out assays per split: 240
+Categorical encoding: one-hot
+Numeric predictors: identically transformed
+Study ID: grouping only, not a predictor
+Outcome: dead / tested
+Weights: number tested
+
+Model settings
+--------------
+LR ridge penalty: 0.01
+RF trees: 100
+RF maximum depth: 6
+RF minimum leaf size: 8
+RF bootstrap unit: study
+
+Mean and standard deviation across splits
+------------------------------------------
+Model    Metric             Mean           SD
+LR       MAE            0.048822     0.007136
+LR       RMSE           0.062820     0.009084
+LR       LogLoss        0.478254     0.020580
+LR       Brier          0.004021     0.001199
+
+LR-INT   MAE            0.047868     0.007583
+LR-INT   RMSE           0.061147     0.009694
+LR-INT   LogLoss        0.477728     0.020567
+LR-INT   Brier          0.003824     0.001248
+
+RF       MAE            0.063871     0.004824
+RF       RMSE           0.082262     0.006905
+RF       LogLoss        0.486229     0.020072
+RF       Brier          0.006810     0.001188
+
+Interpretation and limitations
+-------------------------------
+Results describe performance on repeated synthetic study-group holdouts.
+Standard deviations describe variation across splits; they are not confidence intervals.
+The held-out groups overlap across repetitions, so split results are not independent observations.
+These results do not establish biological validity, field effectiveness, or operational suitability.
+Further external validation with appropriate real-world data would be required.

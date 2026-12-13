@@ -21,6 +21,11 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;p
 </style>
 <main>
 <header><div class="muted">COMPUTATIONAL VECTOR-CONTROL RESEARCH • PROTOTYPE</div><h1>AI-MOSQUITO</h1><p class="muted">Synthetic insecticide-susceptibility modelling and decision-support demonstrator.</p><span class="badge">SYNTHETIC DATA ONLY — NOT FOR OPERATIONAL USE</span></header>
+<section class="box">
+<h2>Model Development: RF vs Logistic Regression</h2>
+<p class="muted">Explore the final comparative evaluation of Random Forest and Logistic Regression, including interaction modelling and repeated study-grouped validation.</p>
+<a href="/ai-mosquito/model-comparison.html">Open the comparative analysis →</a>
+</section>
 <section class="box"><h2>1. Load benchmark CSV files</h2><p class="muted">Select the two files created by ai_mosquito_synthetic_demo.py. Files are processed locally in this browser; nothing is uploaded.</p><div class="uploads"><div><label>Assay dataset CSV</label><input id="dataFile" type="file" accept=".csv"></div><div><label>Held-out predictions CSV</label><input id="predFile" type="file" accept=".csv"></div></div><div id="status">Waiting for files.</div></section>
 <section class="cards"><div class="card"><span>SYNTHETIC ASSAYS</span><strong id="assays">—</strong></div><div class="card"><span>STUDIES</span><strong id="studies">—</strong></div><div class="card"><span>HELD-OUT PREDICTIONS</span><strong id="tests">—</strong></div><div class="card"><span>WEIGHTED MAE</span><strong id="mae">—</strong></div></section>
 <section class="box"><h2>2. Explore held-out predictions</h2><div class="filters"><div><label>Species</label><select id="species"><option value="">All species</option></select></div><div><label>Insecticide</label><select id="insect"><option value="">All insecticides</option></select></div><div><label>Held-out study</label><select id="study"><option value="">All studies</option></select></div></div><canvas id="plot" width="1000" height="360"></canvas><p class="muted">Observed mortality (%) on horizontal axis; predicted mortality (%) on vertical axis. Dashed diagonal indicates perfect agreement.</p></section>
