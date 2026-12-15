@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IDMC UTI model comparison and synthetic simulation development dashboard.">
+<title>IDMC | UTI Model Comparison</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--teal:#138a8a;--ink:#1d2d3d;--muted:#68798a;--line:#dce5ed;--bg:#f3f7fa;--white:#fff;--amber:#a96508;--pale:#fff6e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102b46,#1769aa);color:#fff;padding:28px max(22px,calc((100% - 1180px)/2))}
+header .eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.8}
+header h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}
+header p{max-width:780px;margin:8px 0 0;color:#e4eef7}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:11px max(22px,calc((100% - 1180px)/2));display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 18px 45px}
+.notice{border:1px solid #f0d7ad;background:var(--pale);color:#75480b;border-radius:10px;padding:13px 16px;margin-bottom:20px}
+.notice strong{display:block;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px rgba(20,48,75,.04)}
+.card{padding:17px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}
+.value{font-size:25px;font-weight:700;color:var(--navy);margin-top:5px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.panel{padding:21px;margin:16px 0}.panel h2{font-size:19px;color:var(--navy);margin:0 0 6px}.lead{color:var(--muted);margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy);background:#f5f8fb;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.badge{display:inline-block;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:700;background:#eef2f5;color:#526477}
+.badge.pending{background:#fff1d8;color:#8a570b}.formula{background:#f5f8fb;border:1px solid var(--line);padding:13px;border-radius:8px;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:17px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fbfdff}.step b{display:block;color:var(--blue);margin-bottom:4px}
+.muted{color:var(--muted)}.small{font-size:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.value{font-size:20px}.panel{padding:15px;overflow-x:auto}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">International Digital Medical Centre · IDMC</div>
+  <h1>UTI Model Comparison</h1>
+  <p>Computational simulation, interpretable statistical modelling and machine-learning development for urinary tract infection research.</p>
+</header>
+<nav>
+  <a href="/uti/">UTI Dashboard</a>
+  <a href="/uti/model-comparison.html">Model Comparison</a>
+  <a href="/">IDMC Home</a>
+</nav>
+<main>
+  <div class="notice">
+    <strong>Research demonstration — not for clinical use</strong>
+    The existing UTI dashboard contains 100 synthetic records. No clinically trained or validated UTI prediction model is currently represented on this page. Performance values are intentionally not fabricated.
+  </div>
+
+  <section class="grid" aria-label="Project status">
+    <div class="card"><div class="label">Current synthetic records</div><div class="value">100</div><div class="sub">Dashboard demonstration dataset</div></div>
+    <div class="card"><div class="label">Models specified</div><div class="value">2</div><div class="sub">Logistic Regression and Random Forest</div></div>
+    <div class="card"><div class="label">Validated model metrics</div><div class="value">—</div><div class="sub">Awaiting model training and evaluation</div></div>
+    <div class="card"><div class="label">Clinical validation</div><div class="value">Pending</div><div class="sub">Independent real-world evaluation required</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Simulation design</h2>
+    <p class="lead">The synthetic dataset is intended for interface testing and workflow development, not for estimating real-world UTI risk.</p>
+    <div class="two">
+      <div>
+        <table>
+          <tbody>
+            <tr><th>Simulation component</th><th>Current position</th></tr>
+            <tr><td>Records</td><td>100 synthetic records</td></tr>
+            <tr><td>Data origin</td><td>Artificially generated / demonstration</td></tr>
+            <tr><td>Purpose</td><td>Dashboard and software testing</td></tr>
+            <tr><td>Clinical outcome labels</td><td>Not established as observed outcomes</td></tr>
+            <tr><td>Train/test partition</td><td>Not yet defined for a validated model</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Recommended next simulation protocol</h3>
+        <ul>
+          <li>Define the target outcome and prediction time horizon before generating data.</li>
+          <li>Specify plausible predictor distributions and dependencies transparently.</li>
+          <li>Record the random seed and all simulation assumptions.</li>
+          <li>Separate simulated training, tuning and test datasets.</li>
+          <li>Label every simulated value and result as synthetic.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Candidate model comparison</h2>
+    <p class="lead">Two complementary methods are proposed. Their performance must be measured on an appropriately labelled evaluation dataset before comparison.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Model</th><th>Role</th><th>Strength</th><th>Current status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Logistic Regression (LR)</strong></td><td>Interpretable baseline for a defined binary outcome</td><td>Transparent coefficients and probability estimates</td><td><span class="badge pending">Proposed</span></td></tr>
+          <tr><td><strong>Random Forest (RF)</strong></td><td>Nonlinear machine-learning comparator</td><td>Can represent nonlinear patterns and feature interactions</td><td><span class="badge pending">Proposed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Logistic regression formulation</h3>
+    <div class="formula">P(Y=1 | X) = 1 / [1 + exp(−(β₀ + β₁X₁ + ··· + βₚXₚ))]</div>
+    <p class="small muted">Here, Y is a clearly defined outcome and X represents predictors available at the intended prediction time. Coefficients must be estimated from training data; they are not supplied by this demonstration page.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Evaluation framework</h2>
+    <p class="lead">The following measures should be calculated on held-out data. No values are shown until the models have actually been trained and evaluated.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Metric</th><th>What it assesses</th><th>LR</th><th>RF</th></tr></thead>
+        <tbody>
+          <tr><td>ROC-AUC</td><td>Discrimination across classification thresholds</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>Sensitivity</td><td>Proportion of outcome-positive cases identified</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>Specificity</td><td>Proportion of outcome-negative cases identified</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>Precision / PPV</td><td>Proportion of positive predictions that are correct</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>F1 score</td><td>Harmonic mean of precision and sensitivity</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>Brier score</td><td>Accuracy of probabilistic predictions</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+          <tr><td>Calibration</td><td>Agreement between predicted probabilities and observed frequencies</td><td>Not evaluated</td><td>Not evaluated</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Threshold-dependent metrics require a prespecified decision threshold. AUC alone does not establish clinical usefulness. Confidence intervals and class prevalence should accompany reported results.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4. Proposed modelling workflow</h2>
+    <div class="steps">
+      <div class="step"><b>Step 1 · Define</b>Specify outcome, prediction horizon, eligible population and candidate predictors.</div>
+      <div class="step"><b>Step 2 · Prepare</b>Check data quality, missingness, leakage, coding and class balance.</div>
+      <div class="step"><b>Step 3 · Train</b>Fit LR baseline and RF comparator using training data only.</div>
+      <div class="step"><b>Step 4 · Evaluate</b>Use held-out data, calibration, confidence intervals and external validation.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Interpretation and safeguards</h2>
+    <ul>
+      <li>Use feature coefficients, permutation importance or SHAP only after a model has been fitted appropriately.</li>
+      <li>Prevent data leakage and keep all preprocessing within the training folds.</li>
+      <li>For repeated records or multiple records per patient, split data by patient rather than by row.</li>
+      <li>Assess calibration and performance across relevant demographic and clinical subgroups.</li>
+      <li>Do not interpret synthetic-data performance as evidence of clinical generalisability.</li>
+      <li>Any future clinical deployment requires appropriate governance, privacy protection, independent validation and clinician oversight.</li>
+    </ul>
+  </section>
+  <div class="footer">IDMC · UTI Computational Research Demonstration · Synthetic data only · Not for diagnosis or treatment</div>
+</main>
+</body>
+</html>
