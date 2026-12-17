@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,9 @@
 
 <style>
 
-* { box-sizing:border-box; }
+* {
+    box-sizing:border-box;
+}
 
 body {
     margin:0;
@@ -24,9 +26,13 @@ header {
     padding:25px;
 }
 
-header h1 { margin:0 0 10px; }
+header h1 {
+    margin:0 0 10px;
+}
 
-header p { margin:5px 0; }
+header p {
+    margin:5px 0;
+}
 
 .container {
     max-width:1200px;
@@ -88,7 +94,10 @@ input,select,button {
     font-size:15px;
 }
 
-input { flex:1; min-width:180px; }
+input {
+    flex:1;
+    min-width:180px;
+}
 
 button {
     background:#17365d;
@@ -97,7 +106,9 @@ button {
     border:0;
 }
 
-button:hover { background:#28558a; }
+button:hover {
+    background:#28558a;
+}
 
 .table-wrap {
     overflow-x:auto;
@@ -115,11 +126,17 @@ th,td {
     text-align:left;
 }
 
-th { background:#edf2f7; }
+th {
+    background:#edf2f7;
+}
 
-tr.patient { cursor:pointer; }
+tr.patient {
+    cursor:pointer;
+}
 
-tr.patient:hover { background:#edf5ff; }
+tr.patient:hover {
+    background:#edf5ff;
+}
 
 .badge {
     padding:5px 10px;
@@ -128,9 +145,20 @@ tr.patient:hover { background:#edf5ff; }
     font-size:12px;
 }
 
-.Low { background:#d1fae5; color:#065f46; }
-.Moderate { background:#fef3c7; color:#92400e; }
-.High { background:#fee2e2; color:#991b1b; }
+.Low {
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.Moderate {
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.High {
+    background:#fee2e2;
+    color:#991b1b;
+}
 
 .bar-row {
     display:grid;
@@ -160,6 +188,87 @@ tr.patient:hover { background:#edf5ff; }
     border-radius:6px;
 }
 
+/* MODEL ASSESSMENT AND EQUATION */
+
+.visual-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:15px;
+}
+
+.visual-card {
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    padding:16px;
+}
+
+.visual-card h3 {
+    color:#17365d;
+    margin-top:0;
+}
+
+.metric-bar {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:12px 0;
+}
+
+.metric-bar span:first-child {
+    width:100px;
+    font-size:14px;
+}
+
+.metric-track {
+    flex:1;
+    height:15px;
+    background:#e2e8f0;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.metric-fill {
+    height:100%;
+    background:#4682b4;
+}
+
+.metric-value {
+    width:55px;
+    font-weight:bold;
+    text-align:right;
+}
+
+.matrix {
+    width:100%;
+    text-align:center;
+    border-collapse:collapse;
+    min-width:0;
+}
+
+.matrix th,
+.matrix td {
+    padding:13px;
+    border:1px solid #cbd5e1;
+    text-align:center;
+}
+
+.matrix td {
+    font-size:20px;
+    font-weight:bold;
+}
+
+.equation {
+    background:#edf2f7;
+    padding:20px;
+    border-radius:8px;
+    overflow-x:auto;
+    font-family:Georgia,serif;
+    font-size:19px;
+    line-height:1.8;
+}
+
 footer {
     text-align:center;
     padding:25px;
@@ -167,18 +276,41 @@ footer {
 }
 
 @media(max-width:600px) {
-    header { padding:18px; }
-    .container { padding:12px; }
-    .metric { font-size:25px; }
+
+    header {
+        padding:18px;
+    }
+
+    .container {
+        padding:12px;
+    }
+
+    .metric {
+        font-size:25px;
+    }
+
+    .panel {
+        padding:15px;
+    }
+
+    .metric-bar span:first-child {
+        width:80px;
+        font-size:12px;
+    }
+
 }
 
 </style>
 </head>
 
 <body>
+
 <header>
+
 <h1>MOH Babiker Precision Genomic UTI Platform</h1>
+
 <p>Clinical Risk Assessment and Interactive Patient Analytics</p>
+
 <p>Biomedical Data Science | Genomics | Artificial Intelligence</p>
 
 <p>
@@ -200,6 +332,7 @@ font-weight:bold;">
 View Nature Research PDF
 </a>
 </p>
+
 <p>
 <a href="/uti/workflow.pdf"
 target="_blank"
@@ -210,15 +343,19 @@ font-weight:bold;">
 View Research Workflow PDF
 </a>
 </p>
+
 </header>
 
 <main class="container">
 
 <div class="notice">
+
 <strong>Scientific disclaimer:</strong>
+
 This demonstration uses synthetic patient data.
 The displayed probabilities and risk categories are illustrative,
 not clinically validated predictions or bacterial genomic findings.
+
 </div>
 
 <section class="cards">
@@ -272,10 +409,12 @@ aria-label="Search patient ID"
 >
 
 <select id="filter" aria-label="Filter by risk">
+
 <option value="All">All Risk Categories</option>
 <option value="High">High Risk</option>
 <option value="Moderate">Moderate Risk</option>
 <option value="Low">Low Risk</option>
+
 </select>
 
 <button id="reset" type="button">Reset</button>
@@ -316,12 +455,189 @@ Select a patient from the table to view details.
 
 </section>
 
+<!-- MODEL ASSESSMENT -->
+<section class="panel">
+
+<h2>Model Assessment</h2>
+
+<p>
+Evaluation of 100 synthetic patients using a single-predictor
+logistic regression model based on the Genomic Risk Score (GRS).
+Classification threshold: 70%.
+</p>
+
+<div class="visual-grid">
+
+<div class="visual-card">
+
+<h3>Confusion Matrix</h3>
+
+<div class="table-wrap">
+
+<table class="matrix">
+
+<tr>
+<th></th>
+<th>Predicted High Risk</th>
+<th>Predicted Low Risk</th>
+</tr>
+
+<tr>
+<th>Actual High Risk</th>
+<td style="background:#d1fae5;color:#065f46">
+<span id="tp">—</span><br>TP
+</td>
+<td style="background:#fee2e2;color:#991b1b">
+<span id="fn">—</span><br>FN
+</td>
+</tr>
+
+<tr>
+<th>Actual Low Risk</th>
+<td style="background:#fef3c7;color:#92400e">
+<span id="fp">—</span><br>FP
+</td>
+<td style="background:#dbeafe;color:#1e40af">
+<span id="tn">—</span><br>TN
+</td>
+</tr>
+
+</table>
+
+</div>
+</div>
+
+<div class="visual-card">
+
+<h3>Performance Metrics</h3>
+
+<div class="metric-bar">
+<span>Accuracy</span>
+<div class="metric-track">
+<div class="metric-fill" id="accuracyFill"></div>
+</div>
+<span class="metric-value" id="accuracyValue">—</span>
+</div>
+
+<div class="metric-bar">
+<span>Precision</span>
+<div class="metric-track">
+<div class="metric-fill" id="precisionFill"></div>
+</div>
+<span class="metric-value" id="precisionValue">—</span>
+</div>
+
+<div class="metric-bar">
+<span>Recall</span>
+<div class="metric-track">
+<div class="metric-fill" id="recallFill"></div>
+</div>
+<span class="metric-value" id="recallValue">—</span>
+</div>
+
+<div class="metric-bar">
+<span>F1 Score</span>
+<div class="metric-track">
+<div class="metric-fill" id="f1Fill"></div>
+</div>
+<span class="metric-value" id="f1Value">—</span>
+</div>
+
+<div class="metric-bar">
+<span>Specificity</span>
+<div class="metric-track">
+<div class="metric-fill" id="specificityFill"></div>
+</div>
+<span class="metric-value" id="specificityValue">—</span>
+</div>
+
+</div>
+</div>
+
+<p id="modelInterpretation">
+Performance measures will be calculated from the generated
+synthetic patient outcomes.
+</p>
+
+</section>
+<section class="panel">
+
+<h2>Final Mathematical Risk Model</h2>
+
+<p>
+The logistic regression framework expresses infection risk
+as a probability between zero and one:
+</p>
+
+<div class="equation">
+
+P(Y = 1 | X) =
+1 / [1 + e<sup>−Z</sup>]
+
+<br><br>
+
+Z = β<sub>0</sub> +
+β<sub>1</sub>X<sub>1</sub> +
+β<sub>2</sub>X<sub>2</sub> + ... +
+β<sub>n</sub>X<sub>n</sub>
+
+</div>
+
+<p><strong>Where:</strong></p>
+
+<ul>
+
+<li>
+<strong>P(Y = 1 | X):</strong>
+Estimated probability of the outcome.
+</li>
+
+<li>
+<strong>β₀:</strong>
+Model intercept.
+</li>
+
+<li>
+<strong>β₁ ... βₙ:</strong>
+Fitted model coefficients.
+</li>
+
+<li>
+<strong>X₁ ... Xₙ:</strong>
+Input predictors, when available.
+</li>
+
+<li>
+<strong>Z:</strong>
+Linear predictor.
+</li>
+
+</ul>
+
+<p>
+
+<strong>Important:</strong>
+
+This is the mathematical model framework,
+not a fitted final equation. Actual coefficients must be obtained
+from the trained model before calculating patient-specific
+probabilities. No bacterial genomic findings should be inferred
+from this synthetic demonstration.
+
+</p>
+
+</section>
+
 </main>
 
 <footer>
+
 MOH Babiker Precision Genomic UTI Platform
+
 <br>
+
 Synthetic demonstration — not for clinical decision-making.
+
 </footer>
 
 <script src="/uti/dashboard.js" defer></script>
