@@ -360,10 +360,10 @@ function getFiltered() {
 
     return patients.filter(patient => {
 
-        const matchesSearch =
-            String(patient.id).includes(search) ||
-            ("patient " + patient.id).includes(search);
-
+const matchesSearch =
+    search === "" ||
+    String(patient.id) === search ||
+    ("patient " + patient.id).toLowerCase() === search.toLowerCase();
         const matchesRisk =
             filter === "All" || patient.risk === filter;
 
