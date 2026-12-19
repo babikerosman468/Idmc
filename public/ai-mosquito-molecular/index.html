@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<title>GSE241768 | ASE Dashboard v2.0</title>
+<style>
+:root{--navy:#123b5d;--blue:#176b9b;--sky:#eaf4fb;--teal:#168a83;--ink:#203247;--muted:#65758a;--line:#dce5ed;--paper:#f4f7fa;--white:#fff;--red:#8b2635;--darkred:#7a1f2b;--gold:#b27b16;--green:#28734f;--shadow:0 8px 24px rgba(24,55,82,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102f4b,#176b9b);color:#fff;padding:26px max(22px,calc((100% - 1220px)/2)) 28px}
+.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#c8e4f5;font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;margin:8px 0}
+header p{max-width:820px;color:#e3f1fa;margin:8px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{border:1px solid #ffffff55;background:#ffffff16;border-radius:999px;padding:5px 11px;font-size:.8rem}
+.layout{max-width:1220px;margin:0 auto;padding:20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+nav strong{display:block;padding:4px 9px 10px;color:var(--navy);font-size:.92rem}
+nav a{display:block;text-decoration:none;color:#fff;background:var(--darkred);padding:8px 10px;border-radius:8px;font-size:.86rem;margin:5px 0;font-weight:600;border-left:4px solid #5c1620;transition:background .15s}
+nav a:hover{background:#5c1620}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+h2{color:var(--navy);font-size:1.35rem;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+h2 .num{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--sky);color:var(--blue);font-size:.85rem;flex:0 0 auto}
+h3{color:#24516f;margin:18px 0 7px;font-size:1.02rem}
+p{margin:8px 0}
+.lead{font-size:1rem;color:#42576b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric{background:#f7fafc;border:1px solid var(--line);border-radius:11px;padding:13px}
+.metric b{display:block;font-size:1.4rem;color:var(--navy);line-height:1.25}
+.metric span{font-size:.79rem;color:var(--muted)}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.badge{font-size:.75rem;font-weight:700;padding:5px 9px;border-radius:6px}
+.pass{background:#e5f4ec;color:var(--green)}.explore{background:#fff3d9;color:#805b0e}
+.caution{background:#fbeaec;color:var(--red)}.info{background:#e8f2fa;color:var(--blue)}
+.callout{border-left:4px solid var(--blue);background:#f0f7fc;padding:12px 15px;border-radius:0 9px 9px 0;margin:14px 0;font-size:.94rem}
+.warning{border-left-color:var(--red);background:#fff4f4}
+.theory{border-left-color:var(--teal);background:#eefaf8}
+.equation{font-family:Georgia,serif;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;overflow-x:auto;font-size:1rem}
+table{width:100%;border-collapse:collapse;margin:10px 0 15px;font-size:.88rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef5fa;color:#234d6b;font-weight:700}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto}
+ul,ol{padding-left:20px}
+li{margin:4px 0}
+code{background:#eef3f8;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.86em;font-family:ui-monospace,Consolas,monospace;color:#274a66}
+.candidate{border:1px solid var(--line);border-radius:11px;padding:14px;margin:11px 0}
+.candidate h3{margin:0 0 6px}
+.layer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+.layer div{background:#f7fafc;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:11px;font-size:.81rem}
+.layer b{display:block;color:var(--navy);font-size:.87rem;margin-bottom:3px}
+footer{text-align:center;color:var(--muted);padding:10px 20px 30px;font-size:.85rem}
+.small{font-size:.81rem;color:var(--muted)}
+.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:700}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}nav strong{grid-column:1/-1}.grid,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.layer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:22px 16px}.layout{padding:9px}section{padding:16px}.grid,.grid.two{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+@media print{body{background:#fff}header{background:#123b5d!important;print-color-adjust:exact}.layout{display:block;max-width:none;padding:0}nav{display:none}section{box-shadow:none;break-inside:avoid;margin:10px 0}.grid{grid-template-columns:repeat(4,1fr)}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">AI-MOSQUITO-MOLECULAR · Molecular evidence dashboard</div>
+ <h1>Allele-Specific Expression Analysis</h1>
+ <p>GSE241768 — final statistical analysis and numerical validation report, expanded into an integrated regulatory, epigenetic and machine-learning framework.</p>
+ <a href="https://idmc-two.vercel.app/ai-mosquito/"
+   style="display:inline-block;background:#800000;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin-bottom:18px;">
+   ← AI-MOSQUITO MAIN WEBSITE
+</a>
+ <div class="meta">
+  <span class="pill">v2.0</span><span class="pill">Anopheles gambiae</span>
+  <span class="pill">15 December 2026</span><span class="pill">Prof. Babiker Malik Osman</span>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Dashboard sections">
+ <strong>Dashboard contents</strong>
+ <a href="#overview">Overview</a>
+ <a href="#theory">1 · Theory</a>
+ <a href="#crm">2 · Cis-regulatory modules</a>
+ <a href="#epigenetics">3 · Epigenetics</a>
+ <a href="#apparatus">4 · Regulatory apparatus</a>
+ <a href="#ai">5 · AI &amp; machine learning</a>
+ <a href="#integrated">6 · Integrated framework</a>
+ <a href="#statistics">7 · Statistics</a>
+ <a href="#evaluation">8 · Evaluation</a>
+ <a href="#outcome">9 · Scientific outcomes</a>
+<a href="#declarations">10 · Author declarations</a>
+</nav>
+<main>
+<section id="overview">
+ <div class="kicker">Executive dashboard</div>
+ <h2>GSE241768 analytical status</h2>
+ <p class="lead">Published RNA-sequencing evidence was harmonised and analysed to explore allele-specific expression in reciprocal F1 crosses of resistant Nagongera and susceptible Kisumu strains, then positioned within a broader cis-regulatory, epigenetic and machine-learning framework.</p>
+ <div class="status"><span class="badge pass">NUMERICAL VALIDATION: PASSED</span><span class="badge explore">SCIENTIFIC EVIDENCE: EXPLORATORY</span><span class="badge caution">CAUSAL CLAIMS: NOT ESTABLISHED</span><span class="badge info">READY FOR ARCHIVING</span></div>
+ <div class="grid">
+  <div class="metric"><b>653,399</b><span>Harmonised observations</span></div>
+  <div class="metric"><b>308,474</b><span>Unique SNP loci</span></div>
+  <div class="metric"><b>6</b><span>Pooled biological samples</span></div>
+  <div class="metric"><b>3</b><span>Priority candidates</span></div>
+ </div>
+ <div class="callout warning"><b>Interpretation boundary:</b> these are exploratory candidate signals. They do not establish causal cis-regulatory effects, confirmed resistance genes, or operational insecticide-resistance predictions.</div>
+</section>
+
+<section id="theory">
+ <h2><span class="num">1</span>Theory</h2>
+ <p class="lead">Insecticide resistance is a complex phenotype involving target-site mutations, metabolic detoxification, expression changes, cuticular modification and regulatory mechanisms.</p>
+
+ <h3>1.1 The central regulatory question</h3>
+ <p>Resistance is not only a property of protein sequence; it is also a property of <b>when, where and how much</b> a gene is expressed. A vector that over-expresses a detoxification enzyme, or re-times a cuticular programme, can survive exposure without any coding change. The regulatory question is: <i>which sequence variants alter gene activity, through which molecular apparatus, and in which cellular context?</i></p>
+
+ <h3>1.2 What ASE measures</h3>
+ <p>Allele-specific expression examines whether alternative alleles contribute different amounts of RNA in a shared cellular environment. Because both alleles sit in the same nucleus and same trans-factor pool, imbalance is consistent with <b>cis</b>-regulatory variation — but is not proof of a causal mechanism.</p>
+ <div class="equation">ASE<sub>i</sub> = reads<sub>A</sub> / (reads<sub>A</sub> + reads<sub>B</sub>)</div>
+ <p>Under a null of no cis difference, ASE is expected to be 0.5 in a heterozygote, subject to mapping bias, overdispersion and sampling noise.</p>
+ <div class="callout theory"><b>Core distinction:</b> RNA-seq read counts are transcript-derived observations. They are not DNA genotypes and must not be read as population allele frequencies.</div>
+
+ <h3>1.3 Cis versus trans regulation</h3>
+ <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Molecular basis</th><th>Expected ASE signature</th></tr></thead><tbody>
+ <tr><td><b>Cis</b></td><td>Variant in a promoter, enhancer, silencer or chromatin anchor acting on the linked allele</td><td>Imbalance persists in a shared trans environment (F1 hybrid)</td></tr>
+ <tr><td><b>Trans</b></td><td>Variant in a diffusible factor (transcription factor, chromatin modifier, RNA-binding protein)</td><td>Both alleles affected equally; imbalance disappears in a shared trans environment</td></tr>
+ <tr><td><b>Mixed</b></td><td>Cis variant plus trans modifiers</td><td>Partial, context-dependent imbalance</td></tr>
+ </tbody></table></div>
+ <p>The reciprocal F1 design is powerful precisely because it places both parental alleles in a common trans environment, converting an organism-level expression difference into an allele-level readout.</p>
+
+ <h3>1.4 Biological context and design</h3>
+ <ul><li>Resistant strain: Nagongera (Uganda). Susceptible strain: Kisumu (Kenya).</li><li>Six pooled samples from reciprocal F1 crosses; each pool = RNA from ten whole, sugar-fed adult F1 females.</li><li>Wilding1–Wilding3: Nagongera-maternal; Wilding4–Wilding6: Kisumu-maternal.</li></ul>
+ <div class="grid">
+  <div class="metric"><b>3</b><span>Nagongera-maternal pools</span></div><div class="metric"><b>3</b><span>Kisumu-maternal pools</span></div>
+  <div class="metric"><b>10</b><span>Females per pool</span></div><div class="metric"><b>6</b><span>Effective biological replicates</span></div>
+ </div>
+ <div class="callout warning">Maternal strain is confounded with reciprocal-cross direction, so maternal effects cannot be cleanly separated from other reciprocal-cross effects. The parental strains also differ in geographical and historical background, so differences cannot be attributed exclusively to resistance status.</div>
+
+ <h3>1.5 Data acquisition and QC</h3>
+ <p>Principal harmonised dataset: <code>GSE241768_ASE_SNP_long.csv</code>.</p>
+ <div class="table-wrap"><table><thead><tr><th>Sample</th><th>Observations</th></tr></thead><tbody>
+ <tr><td>Wilding1</td><td>109,738</td></tr><tr><td>Wilding2</td><td>72,032</td></tr><tr><td>Wilding3</td><td>122,479</td></tr><tr><td>Wilding4</td><td>99,648</td></tr><tr><td>Wilding5</td><td>124,751</td></tr><tr><td>Wilding6</td><td>124,751</td></tr><tr><th>Total</th><th>653,399</th></tr>
+ </tbody></table></div>
+ <div class="callout warning"><b>Data-integrity note:</b> Wilding5 and Wilding6 carry identical listed counts — flagged for verification against the source CSV before archiving.</div>
+ <div class="grid">
+  <div class="metric"><b>86,155</b><span>Zero-coverage observations</span></div>
+  <div class="metric"><b>13.19%</b><span>Zero-coverage proportion</span></div>
+  <div class="metric"><b>567,244</b><span>Positive-coverage observations</span></div>
+  <div class="metric"><b>6</b><span>Sample identifiers</span></div>
+ </div>
+ <p>Loci were harmonised using genomic coordinates and nucleotide identities rather than REF/ALT labels alone, maintaining consistent allele orientation across samples and cross groups. Initial candidate set: AGAP003722 · AGAP012030 · AGAP003737 · AGAP011185 · AGAP007807 · AGAP009638.</p>
+</section>
+
+<section id="crm">
+ <h2><span class="num">2</span>Cis-regulatory modules (CRM)</h2>
+ <p class="lead">A CRM is a short genomic region — typically a few hundred base pairs — that integrates transcription-factor inputs to control a linked promoter. CRM variation is the most direct sequence-level explanation for a persistent ASE signal.</p>
+ <h3>2.1 Anatomy</h3>
+ <ul>
+  <li><b>Enhancer / silencer elements:</b> clusters of TF binding motifs activating or repressing a linked promoter.</li>
+  <li><b>Promoter core:</b> TATA/Inr elements and pre-initiation complex assembly.</li>
+  <li><b>Insulators and boundaries:</b> CTCF/CP190-type anchors restricting enhancer range and defining TAD boundaries.</li>
+  <li><b>Chromatin accessibility:</b> open, nucleosome-depleted regions permitting factor binding.</li>
+  <li><b>Sequence variants:</b> SNPs, indels and structural variants that create, destroy or reposition a motif.</li>
+ </ul>
+ <h3>2.2 Mechanism</h3>
+ <div class="equation">Variant → motif gain/loss → factor occupancy change → promoter output change → allelic RNA imbalance</div>
+ <p>In an F1 hybrid, a CRM variant on one parental haplotype alters only that haplotype's output while the trans environment is shared — the canonical cis signature the GSE241768 design was built to detect.</p>
+ <h3>2.3 From ASE signal to candidate CRM</h3>
+ <ol>
+  <li><b>Pinpoint the variant:</b> SNPs in the gene body and flanking windows (±10 kb) co-segregating with imbalance.</li>
+  <li><b>Annotate motif disruption:</b> score whether each variant creates or destroys a known insect TF motif.</li>
+  <li><b>Test accessibility:</b> ATAC-seq / DNase-seq in the relevant tissue and stage.</li>
+  <li><b>Test chromatin contact:</b> Hi-C / Micro-C to confirm looping to the target promoter.</li>
+  <li><b>Test function:</b> reporter assays (luciferase, MPRA) comparing alleles in a mosquito cell line.</li>
+ </ol>
+ <h3>2.4 Candidate CRM status</h3>
+ <div class="table-wrap"><table><thead><tr><th>Locus</th><th>ASE signal</th><th>CRM hypothesis</th><th>Status</th></tr></thead><tbody>
+ <tr><td>AGAP011185</td><td>Strongest, boundary estimate</td><td>Candidate cis element upstream of or within the gene</td><td><span class="badge explore">Untested</span></td></tr>
+ <tr><td>AGAP003722</td><td>Substantial group difference</td><td>Candidate enhancer/promoter variant</td><td><span class="badge explore">Untested</span></td></tr>
+ <tr><td>AGAP007807</td><td>Substantial group difference</td><td>Candidate regulatory variant</td><td><span class="badge info">Secondary</span></td></tr>
+ </tbody></table></div>
+ <div class="callout warning"><b>Safeguard:</b> no CRM has been functionally validated here. ASE signals are hypotheses about where a causal variant might lie, not evidence that a specific element is functional.</div>
+</section>
+
+<section id="epigenetics">
+ <h2><span class="num">3</span>Epigenetics</h2>
+ <p class="lead">Epigenetic marks do not change DNA sequence but change how accessible and readable it is. They are the interface between the environment — including insecticide exposure — and the regulatory output measured as ASE.</p>
+ <h3>3.1 Relevant layers</h3>
+ <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Mark</th><th>Effect</th><th>Relevance to ASE</th></tr></thead><tbody>
+ <tr><td>DNA methylation</td><td>5mC, 5hmC</td><td>Context-dependent repression or stability</td><td>Low in Drosophila-type insects but present and variable in mosquitoes</td></tr>
+ <tr><td>Histone acetylation</td><td>H3K27ac, H3K9ac</td><td>Active enhancers and promoters</td><td>Marks active CRM; predicts which allele is transcribed</td></tr>
+ <tr><td>Histone methylation</td><td>H3K4me1/3, H3K27me3, H3K9me3</td><td>Active, poised or repressed chromatin</td><td>Distinguishes active from silenced alleles</td></tr>
+ <tr><td>Accessibility</td><td>ATAC-seq / DNase-seq</td><td>Permits factor binding</td><td>Allele-specific accessibility is direct cis evidence</td></tr>
+ <tr><td>3D architecture</td><td>Hi-C / Micro-C, TADs</td><td>Limits enhancer–promoter range</td><td>Explains long-range ASE effects</td></tr>
+ <tr><td>Non-coding RNA</td><td>miRNA, lncRNA, piRNA</td><td>Post-transcriptional and chromatin control</td><td>Can modify allelic output</td></tr>
+ <tr><td>RNA modifications</td><td>m6A, A-to-I editing</td><td>Stability, translation, isoform fate</td><td>Can bias allele-specific read representation</td></tr>
+ </tbody></table></div>
+ <h3>3.2 Why it matters for resistance</h3>
+ <p>Insecticide exposure can remodel chromatin and alter enhancer activity, producing <b>reversible, heritable-for-a-few-generations</b> expression changes. Two mosquitoes with identical DNA can differ in resistance phenotype, and an ASE signal measured in one condition may not generalise to another.</p>
+ <div class="callout theory"><b>Mechanistic link:</b> epigenetic state determines whether a cis-regulatory variant is <i>readable</i>. A CRM variant may have no effect in closed chromatin and a large effect in open chromatin — which is why ASE should be interpreted together with accessibility and histone data.</div>
+ <h3>3.3 Allele-specific epigenetics and coverage</h3>
+ <p>Allele-specific chromatin accessibility, H3K27ac or DNA methylation is stronger evidence for a cis mechanism than ASE alone, because it localises the effect to the chromatin level. <b>This analysis covers transcript-level allelic imbalance only</b> — no methylation, histone, accessibility, 3D-contact or small-RNA data were available. The ASE signals are compatible with, but do not demonstrate, an epigenetic mechanism.</p>
+</section>
+
+<section id="apparatus">
+ <h2><span class="num">4</span>Genomic regulatory apparatus</h2>
+ <p class="lead">The regulatory apparatus is the machinery that reads the genome: transcription factors, cofactors, chromatin remodellers, the basal transcriptional machinery and architectural proteins. ASE is the output of this apparatus operating on two haplotypes in one cell.</p>
+ <h3>4.1 Components</h3>
+ <div class="layer">
+  <div><b>Transcription factors</b>Sequence-specific DNA-binding proteins recognising CRM motifs.</div>
+  <div><b>Cofactors</b>Mediator, p300/CBP, co-repressors transducing binding into change.</div>
+  <div><b>Chromatin remodellers</b>SWI/SNF, ISWI, CHD complexes sliding or evicting nucleosomes.</div>
+  <div><b>Basal machinery</b>RNA polymerase II, general transcription factors, pre-initiation complex.</div>
+  <div><b>Architectural proteins</b>CTCF, cohesin, CP190 defining loops and TAD boundaries.</div>
+ </div>
+ <h3>4.2 The apparatus in the F1 hybrid</h3>
+ <p>In a reciprocal F1 the trans-acting apparatus is effectively shared between parental haplotypes. That is the design's central strength: a persistent allelic imbalance cannot be explained by a diffusible trans factor alone.</p>
+ <div class="equation">Observed ASE ≈ cis effect + mapping bias + overdispersion noise + trans × environment interaction</div>
+ <h3>4.3 Apparatus-level failure modes</h3>
+ <div class="table-wrap"><table><thead><tr><th>Failure mode</th><th>Mechanism</th><th>Effect on ASE</th></tr></thead><tbody>
+ <tr><td>Mapping bias</td><td>Reads from one allele map preferentially to the reference</td><td>Creates apparent imbalance with no biological cause</td></tr>
+ <tr><td>Reference choice</td><td>Reference genome carries one parental haplotype</td><td>Systematic skew toward the reference allele</td></tr>
+ <tr><td>Overdispersion</td><td>Pooling, PCR duplicates, biological variability</td><td>Inflated false-positive rate if ignored</td></tr>
+ <tr><td>Trans compensation</td><td>Apparatus up-regulates the weaker allele</td><td>Masks a true cis effect</td></tr>
+ <tr><td>Chromatin context</td><td>Variant in a closed element</td><td>Cis effect present in sequence but unreadable</td></tr>
+ </tbody></table></div>
+ <p><b>Evidence needed:</b> allele-specific ATAC-seq, allele-specific ChIP-seq (H3K27ac, TFs), Hi-C / Micro-C, and motif / TF-binding prediction for each candidate variant.</p>
+ <div class="callout warning"><b>Safeguard:</b> the current analysis measured the output of the apparatus (RNA reads), not the apparatus itself. Claims about specific transcription factors, remodellers or architectural proteins are hypotheses, not findings.</div>
+</section>
+
+<section id="ai">
+ <h2><span class="num">5</span>AI and machine learning</h2>
+ <p class="lead">AI contributes in three distinct roles: as an analytical instrument, as a hypothesis generator, and as a reproducibility aid. It does not replace statistical inference or biological validation.</p>
+ <h3>5.1 Where ML enters the pipeline</h3>
+ <div class="table-wrap"><table><thead><tr><th>Stage</th><th>ML role</th><th>Output</th><th>Status in v2.0</th></tr></thead><tbody>
+ <tr><td>Read harmonisation</td><td>Variant normalisation, allele orientation</td><td>Consistent locus table</td><td><span class="badge pass">Applied</span></td></tr>
+ <tr><td>Quality control</td><td>Anomaly detection on depth and coverage</td><td>Flagged observations</td><td><span class="badge info">Planned</span></td></tr>
+ <tr><td>ASE modelling</td><td>Beta-binomial likelihood, LRT</td><td>Candidate signals</td><td><span class="badge pass">Applied</span></td></tr>
+ <tr><td>CRM annotation</td><td>Motif scoring, deep-learning sequence models</td><td>Candidate regulatory variants</td><td><span class="badge explore">Proposed</span></td></tr>
+ <tr><td>Epigenetic integration</td><td>Multi-omic fusion, accessibility prediction</td><td>Allele-specific chromatin hypotheses</td><td><span class="badge explore">Proposed</span></td></tr>
+ <tr><td>Resistance prediction</td><td>Supervised classifiers on expression + genotype</td><td>Phenotype association hypotheses</td><td><span class="badge caution">Not attempted</span></td></tr>
+ </tbody></table></div>
+ <h3>5.2 What the current analysis is — and is not</h3>
+ <p>The GSE241768 analysis is a <b>statistical inference pipeline</b>, not a deep-learning model: a beta-binomial likelihood with parametric bootstrap calibration. This is deliberate — with six pooled samples, a flexible ML model would overfit and would not be identifiable.</p>
+ <div class="callout theory"><b>Principle:</b> model complexity should match the information content of the design. With n = 6 pools, the credible inferential space is small; the beta-binomial model is already at the edge of what the data support.</div>
+ <h3>5.3 Where ML would add genuine value</h3>
+ <ul>
+  <li><b>Cross-study integration:</b> harmonising ASE signals across published mosquito RNA-seq datasets to test reproducibility.</li>
+  <li><b>Regulatory variant prioritisation:</b> sequence-based models (convolutional or transformer) trained on chromatin accessibility to score candidate CRM variants.</li>
+  <li><b>Multi-omic fusion:</b> combining ASE, ATAC-seq, ChIP-seq and Hi-C into a single regulatory score per locus.</li>
+  <li><b>Anomaly detection:</b> flagging mapping-bias artefacts and batch effects before inference.</li>
+  <li><b>Reproducibility auditing:</b> automated checks that numerical results match across pipeline versions.</li>
+ </ul>
+ <h3>5.4 Risks and safeguards</h3>
+ <div class="grid two">
+  <div class="metric"><b>Overfitting</b><span>Small n, high-dimensional features</span></div>
+  <div class="metric"><b>Leakage</b><span>Sample identity leaking across train/test splits</span></div>
+  <div class="metric"><b>Opacities</b><span>Black-box predictions without mechanistic interpretation</span></div>
+  <div class="metric"><b>Bias amplification</b><span>Reference-mapping bias learned as signal</span></div>
+ </div>
+ <div class="callout warning"><b>Safeguard:</b> any ML component must be reported with its training data, validation scheme, calibration and failure modes. A prediction is not evidence of mechanism. The current dashboard makes no ML-based resistance claim.</div>
+</section>
+
+<section id="integrated">
+ <h2><span class="num">6</span>Integrated modelling framework</h2>
+ <p class="lead">The framework places the ASE analysis inside a five-layer model of resistance, so each layer's evidence type is explicit and no layer borrows credibility from another.</p>
+ <div class="layer">
+  <div><b>Layer 1 · Sequence</b>Genome, variants, CRM motifs, coding changes.</div>
+  <div><b>Layer 2 · Chromatin</b>Accessibility, histone marks, methylation, 3D loops.</div>
+  <div><b>Layer 3 · Transcript</b>ASE, total expression, isoform usage.</div>
+  <div><b>Layer 4 · Protein</b>Abundance, enzyme activity, cuticular composition.</div>
+  <div><b>Layer 5 · Phenotype</b>Survival, resistance ratio, field fitness.</div>
+ </div>
+ <h3>6.1 Statistical core</h3>
+ <div class="equation">K ~ BetaBinomial(n, α, β) &nbsp;&nbsp; α = p(1 − ρ)/ρ &nbsp;&nbsp; β = (1 − p)(1 − ρ)/ρ</div>
+ <p><b>K</b> = allele-specific read count, <b>n</b> = total depth, <b>p</b> = expected allelic probability, <b>ρ</b> = overdispersion.</p>
+ <div class="equation"><b>H₀:</b> p<sub>K</sub> = p<sub>N</sub> &nbsp;&nbsp; <b>H₁:</b> p<sub>K</sub> ≠ p<sub>N</sub> &nbsp;&nbsp; LRT = 2(ℓ₁ − ℓ₀)</div>
+ <p>ℓ₀ and ℓ₁ are maximised null- and alternative-model log likelihoods. Assumption grid: ρ ∈ {0.05, 0.10, 0.20}; minimum depth thresholds {5, 10, 20, 30}. Overdispersion was fixed at the tested values, not independently estimated — results are conditional on these assumptions.</p>
+ <h3>6.2 Parametric bootstrap (v1.9.2)</h3>
+ <ul><li>20,000 simulations per unique eligible condition; 12 unique conditions; 240,000 total simulations; 42 result rows and 77 sample-level result rows.</li><li>Plus-one estimator: p̂ = (b + 1)/(B + 1); minimum attainable reported p-value 1/20,001 ≈ 0.00005 — a Monte Carlo resolution limit, not an exact probability.</li></ul>
+ <h3>6.3 Development pathway</h3>
+ <table><thead><tr><th>Version</th><th>Role</th></tr></thead><tbody>
+ <tr><td>v1.6</td><td>Initial allelic-fraction dataset; exact permutation considered (20 allocations for 3 vs 3; minimum two-sided p = 0.10).</td></tr>
+ <tr><td>v1.7 / v1.7.2</td><td>Preliminary fixed-overdispersion models; sensitivity observed.</td></tr>
+ <tr><td>v1.9.1 / v1.9.2</td><td>Beta-binomial modelling and parametric bootstrap inference.</td></tr>
+ <tr><td>v1.9.3</td><td>Independent numerical optimisation and robustness audit; bootstrap not repeated.</td></tr>
+ <tr><td>v2.0</td><td>Framework expansion (CRM, epigenetics, apparatus, AI/ML, five-layer model); all v1.9.3 results preserved.</td></tr>
+ </tbody></table>
+ <h3>6.4 Layer-by-layer evidence map</h3>
+ <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Evidence in v2.0</th><th>Strength</th><th>Missing</th></tr></thead><tbody>
+ <tr><td>Sequence</td><td>Harmonised SNPs, candidate loci</td><td><span class="badge pass">Present</span></td><td>CRM motif annotation</td></tr>
+ <tr><td>Chromatin</td><td>None</td><td><span class="badge caution">Absent</span></td><td>ATAC, ChIP, Hi-C</td></tr>
+ <tr><td>Transcript</td><td>ASE, beta-binomial inference</td><td><span class="badge pass">Core</span></td><td>Total expression, isoforms</td></tr>
+ <tr><td>Protein</td><td>None</td><td><span class="badge caution">Absent</span></td><td>Proteomics, activity assays</td></tr>
+ <tr><td>Phenotype</td><td>None in this dataset</td><td><span class="badge caution">Absent</span></td><td>Bioassays, resistance ratio</td></tr>
+ </tbody></table></div>
+ <div class="callout warning"><b>Framework rule:</b> evidence at one layer cannot be promoted to a claim at another. A Layer 3 transcript signal is not a Layer 1 causal variant, a Layer 4 protein effect or a Layer 5 resistance phenotype.</div>
+</section>
+
+<section id="statistics">
+ <h2><span class="num">7</span>Statistics</h2>
+ <h3>7.1 Numerical optimisation audit — v1.9.3</h3>
+ <div class="grid">
+  <div class="metric"><b>60</b><span>Likelihood normalisation tests</span></div>
+  <div class="metric"><b>5.42 × 10⁻¹⁴</b><span>Max normalisation error</span></div>
+  <div class="metric"><b>27</b><span>LRT comparisons</span></div>
+  <div class="metric"><b>4.83 × 10⁻⁹</b><span>Max absolute LRT difference</span></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Audit criterion</th><th>Result</th></tr></thead><tbody>
+ <tr><td>Beta-binomial likelihood normalisation</td><td><span class="badge pass">Passed</span></td></tr>
+ <tr><td>Bernoulli identity checks</td><td><span class="badge pass">Passed</span></td></tr>
+ <tr><td>Golden-section optimiser convergence</td><td><span class="badge pass">Passed</span></td></tr>
+ <tr><td>Independent dense-grid agreement within 10⁻⁶</td><td><span class="badge pass">Passed</span></td></tr>
+ <tr><td>Boundary estimates detected</td><td>9</td></tr>
+ <tr><td>Deterministic simulation sequence</td><td>[70, 107, 61] — passed</td></tr>
+ </tbody></table></div>
+ <p><b>Optimisation settings:</b> golden-section tolerance ε = 10⁻¹²; maximum 250 iterations; independent grid of 20,001 points followed by local refinement. v1.9.3 audited numerical procedures; it did not recalculate the v1.9.2 bootstrap results.</p>
+ <div class="callout">Independent optimisers produced practically identical likelihood-ratio statistics (max absolute difference 4.8311 × 10⁻⁹). This supports numerical consistency, not biological validity of the underlying assumptions.</div>
+ <div class="callout theory"><b>Statistical philosophy:</b> with three pools per group, the design supports a small number of pre-specified contrasts under explicit overdispersion assumptions. It does not support genome-wide discovery. The numerical audit validates the arithmetic; it does not enlarge the inferential reach of the design.</div>
+</section>
+
+<section id="evaluation">
+ <h2><span class="num">8</span>Evaluation</h2>
+ <h3>8.1 Boundary estimate investigation</h3>
+ <p>All nine boundary estimates correspond to the Nagongera-specific probability estimate for AGAP011185: p̂<sub>N</sub> = 0.9999999999, occurring at d = 5, 10, 20 under each of ρ = 0.05, 0.10, 0.20. They are repeated threshold/assumption conditions, not nine independent biological findings.</p>
+ <table><thead><tr><th>ρ</th><th>Kisumu p̂</th><th>Nagongera p̂</th></tr></thead><tbody>
+ <tr><td>0.05</td><td>0.5951</td><td>0.9999999999</td></tr><tr><td>0.10</td><td>0.5761</td><td>0.9999999999</td></tr><tr><td>0.20</td><td>0.5555</td><td>0.9999999999</td></tr>
+ </tbody></table>
+ <div class="callout warning">The fitted probability is at the upper permitted boundary — a feature of the fitted model, not proof of complete ASE in the wider population. Optimisers converged; boundary estimates do not indicate optimisation failure.</div>
+ <h3>8.2 Robustness interpretation</h3>
+ <ul><li>Likelihood calculations passed numerical normalisation checks.</li><li>Independent optimisers agreed well beyond the prespecified 10⁻⁶ tolerance.</li><li>Candidate LRT values varied with assumed overdispersion — model sensitivity demonstrated.</li><li>Bootstrap Monte Carlo uncertainty remains conditional on the beta-binomial model.</li></ul>
+
+ <h3>8.3 Candidate-level results</h3>
+ <p class="lead">Three loci received particular attention. Values are fitted allelic probabilities and likelihood-ratio statistics, not whole-gene expression effect sizes.</p>
+ <div class="candidate">
+  <h3>AGAP011185 <span class="badge explore">Highest exploratory priority</span></h3>
+  <p>Strongest persistence across tested overdispersion assumptions; Nagongera-specific probability reached the upper optimisation boundary.</p>
+  <table><thead><tr><th>ρ</th><th>Kisumu p̂</th><th>Nagongera p̂</th><th>LRT</th></tr></thead><tbody>
+  <tr><td>0.05</td><td>0.5951</td><td>0.9999999999</td><td>21.0454</td></tr><tr><td>0.10</td><td>0.5761</td><td>0.9999999999</td><td>15.7672</td></tr><tr><td>0.20</td><td>0.5555</td><td>0.9999999999</td><td>10.8321</td></tr>
+  </tbody></table>
+  <p class="small">Fitted difference p̂<sub>K</sub> − p̂<sub>N</sub> ranges from −0.4049 (ρ = 0.05) to −0.4445 (ρ = 0.20); the −0.4441 value corresponds to ρ = 0.20 at thresholds 5 and 10.</p>
+ </div>
+ <div class="candidate">
+  <h3>AGAP003722 <span class="badge explore">High exploratory priority</span></h3>
+  <p>Substantial fitted group difference, with LRT declining as assumed overdispersion increased.</p>
+  <table><thead><tr><th>ρ</th><th>Kisumu p̂</th><th>Nagongera p̂</th><th>LRT</th></tr></thead><tbody>
+  <tr><td>0.05</td><td>0.7791</td><td>0.2188</td><td>25.4370</td></tr><tr><td>0.10</td><td>0.7637</td><td>0.2327</td><td>12.6971</td></tr><tr><td>0.20</td><td>0.7314</td><td>0.2646</td><td>5.2381</td></tr>
+  </tbody></table>
+ </div>
+ <div class="candidate">
+  <h3>AGAP007807 <span class="badge info">Secondary exploratory priority</span></h3>
+  <p>Substantial difference in fitted allelic probabilities, but limited biological replication restricts generalisability.</p>
+  <table><thead><tr><th>ρ</th><th>Kisumu p̂</th><th>Nagongera p̂</th><th>LRT</th></tr></thead><tbody>
+  <tr><td>0.05</td><td>0.9690</td><td>0.4132</td><td>20.7798</td></tr><tr><td>0.10</td><td>0.9595</td><td>0.4332</td><td>13.0294</td></tr><tr><td>0.20</td><td>0.9409</td><td>0.4539</td><td>7.0428</td></tr>
+  </tbody></table>
+ </div>
+ <div class="callout warning">Priorities refer only to this RNA-seq read-count analysis. They are not rankings of established resistance genes; no candidate is confirmed as a major-effect resistance determinant.</div>
+
+ <h3>8.4 Scientific limitations</h3>
+ <ol>
+  <li><b>Small biological sample size:</b> six pooled samples; some comparisons involve very few samples per group.</li>
+  <li><b>Reciprocal-cross confounding:</b> maternal strain confounded with cross direction.</li>
+  <li><b>Assumed overdispersion:</b> ρ fixed at 0.05, 0.10, 0.20 rather than reliably estimated.</li>
+  <li><b>Reference-mapping bias:</b> no correction applied; preferential mapping can create apparent imbalance.</li>
+  <li><b>Multiple testing:</b> not a genome-wide discovery procedure; no genome-wide correction established the candidates.</li>
+  <li><b>Biological interpretation:</b> imbalance does not establish total expression, protein abundance, enzyme activity or causal resistance.</li>
+  <li><b>Generalisation:</b> findings concern the published strains and design only.</li>
+  <li><b>Missing regulatory layers:</b> no chromatin, epigenetic, 3D-architecture or protein data; CRM and apparatus interpretations remain hypotheses.</li>
+  <li><b>No ML validation:</b> no ML component was trained or validated here; ML is proposed, not applied, for CRM and resistance prediction.</li>
+ </ol>
+ <div class="callout warning"><b>Scientific safeguard:</b> the present analysis does not establish causal cis-regulatory effects, major-effect resistance genes or operational insecticide-resistance predictions.</div>
+</section>
+
+<section id="outcome">
+ <h2><span class="num">9</span>Scientific outcomes</h2>
+ <h3>9.1 Final conclusions</h3>
+ <p>The GSE241768 analysis completed its planned computational and numerical validation stages. The v1.9.3 audit confirmed likelihood normalisation, Bernoulli identity checks, optimiser convergence, agreement between independent optimisation methods, deterministic test reproducibility and documentation of boundary estimates. v2.0 preserves every numerical result and situates them within a five-layer regulatory framework. AGAP011185, AGAP003722 and AGAP007807 remain exploratory research leads; independent molecular and functional evidence is required before assigning biological or resistance significance.</p>
+ <h3>9.2 What the framework adds</h3>
+ <ul>
+  <li><b>CRM:</b> a concrete hypothesis class for each ASE signal — a variant in a linked enhancer or promoter.</li>
+  <li><b>Epigenetics:</b> the missing layer determining whether a cis variant is readable.</li>
+  <li><b>Apparatus:</b> the machinery whose shared trans environment makes the F1 design interpretable.</li>
+  <li><b>AI/ML:</b> an explicit, bounded role for ML in prioritisation and integration, with safeguards against overfitting and leakage.</li>
+  <li><b>Integrated model:</b> a layer-by-layer evidence map preventing cross-layer promotion of claims.</li>
+ </ul>
+ <h3>9.3 Contribution to AI-MOSQUITO-MOLECULAR</h3>
+ <ol>
+  <li>Preserve biological sample identity and replicate structure.</li>
+  <li>Harmonise genomic coordinates and allele orientation.</li>
+  <li>Keep RNA read counts distinct from DNA genotype information.</li>
+  <li>Account for sequencing depth and overdispersion.</li>
+  <li>Assess mapping bias and technical artefacts.</li>
+  <li>Separate allelic imbalance from total gene-expression differences.</li>
+  <li>Integrate independent studies only when comparability is justified.</li>
+  <li>Clearly label observed evidence, synthetic simulations and model predictions.</li>
+  <li>Place every transcript-level signal in an explicit regulatory, epigenetic and apparatus context.</li>
+  <li>Use machine learning only where the design can support it, and report its failure modes.</li>
+ </ol>
+ <h3>9.4 Final project status</h3>
+ <table><thead><tr><th>Component</th><th>Status</th></tr></thead><tbody>
+ <tr><td>Published data acquisition</td><td>Completed</td></tr><tr><td>Data harmonisation</td><td>Completed</td></tr><tr><td>Initial quality control</td><td>Completed</td></tr><tr><td>Exploratory candidate analysis</td><td>Completed</td></tr><tr><td>Beta-binomial modelling</td><td>Completed</td></tr><tr><td>Parametric bootstrap analysis</td><td>Completed</td></tr><tr><td>Numerical optimisation audit</td><td>Passed</td></tr><tr><td>Boundary estimate assessment</td><td>Completed</td></tr><tr><td>CRM / epigenetics / apparatus framework</td><td>Completed (conceptual)</td></tr><tr><td>AI &amp; ML role definition</td><td>Completed (bounded)</td></tr><tr><td>Integrated five-layer model</td><td>Completed</td></tr><tr><td>Scientific interpretation and limitations</td><td>Completed</td></tr><tr><td>Previous versions preserved</td><td>Confirmed</td></tr>
+ </tbody></table>
+ <div class="status"><span class="badge pass">NUMERICAL VALIDATION: PASSED</span><span class="badge explore">SCIENTIFIC EVIDENCE: EXPLORATORY</span><span class="badge caution">CAUSAL RESISTANCE CLAIMS: NOT ESTABLISHED</span><span class="badge info">CLOSED · READY FOR ARCHIVING</span></div>
+ <div class="callout"><b>Closing scientific reflection</b><br>AI can help researchers examine published evidence from new analytical perspectives, identify patterns that warrant investigation and develop reproducible computational methods for testing hypotheses. The achievement here is not the discovery of confirmed resistance genes; it is a structured, numerically audited approach to investigating allele-specific expression using published molecular evidence, now embedded in an explicit cis-regulatory, epigenetic and machine-learning framework.<br><br><b>AI has helped us ask a new biological question that we might not have thought to ask before.</b><br><br>The next challenge is to determine whether these computationally identified signals can be independently reproduced and connected to measurable biological mechanisms of insecticide resistance.</div>
+ <p class="small">Prepared for the AI-MOSQUITO-MOLECULAR research programme · Prof. Babiker Malik Osman · Biomedical Data Scientist — System Biologist · GSE241768 · v2.0 · 15 December 2026.</p>
+</section>
+<section id="declarations">
+ <h2><span class="num">10</span>Author declarations</h2>
+
+ <h3>10.1 Author contributions</h3>
+ <p>B.M.O. conceived and designed the reanalysis, coordinated the
+ acquisition and harmonisation of the publicly available data,
+ developed the analytical framework, conducted and interpreted
+ the statistical analyses, and prepared the manuscript.
+ The author reviewed and approved the final manuscript.</p>
+
+ <h3>10.2 Funding</h3>
+ <p>This reanalysis received no specific external funding.
+ Any institutional or other financial support directly
+ associated with the work should be acknowledged separately.</p>
+
+ <h3>10.3 Conflicts of interest</h3>
+ <p>The author declares no competing interests.</p>
+
+ <h3>10.4 Ethics statement</h3>
+ <p>This study was a secondary computational reanalysis of
+ publicly available published data (GEO accession GSE241768).
+ It involved no new animal experiments, animal handling,
+ biological sample collection, insecticide application,
+ or field interventions by the author.</p>
+
+ <p>The ethical approvals and animal-welfare procedures
+ applicable to the original study remain those reported
+ by its original investigators.</p>
+
+ <h3>10.5 Data and code availability</h3>
+ <p>The original RNA-sequencing data are publicly available
+ through the Gene Expression Omnibus under accession
+ <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241768"
+ target="_blank" rel="noopener">GSE241768</a>.</p>
+
+ <p>The reanalysis code, derived datasets, statistical outputs,
+ and computational documentation will be deposited in a
+ persistent public repository before publication.
+ The repository name, DOI, and version information will
+ be added to the final manuscript following deposition.</p>
+
+ <h3>10.6 Use of artificial intelligence</h3>
+ <p>A generative artificial-intelligence tool
+ (ChatGPT, OpenAI) was used to assist with language
+ refinement, manuscript organisation, scientific
+ explanations, and preparation of explanatory content
+ for the accompanying research dashboard.</p>
+
+ <p>The AI tool is not an author and bears no responsibility
+ for the scientific work. The author retains responsibility
+ for verifying the accuracy, integrity, interpretation,
+ and final content of the manuscript and dashboard.</p>
+
+ <div class="callout theory">
+  <b>Declaration principle:</b>
+  The analysis is a computational reanalysis of published
+  evidence. The original experimental and ethical
+  responsibilities remain with the investigators of the
+  source study. Repository deposition is pending and
+  will be documented before publication.
+ </div>
+</section>
+
+</main>
+</div>
+<footer>AI-MOSQUITO-MOLECULAR · GSE241768 · Allele-specific expression · Final analytical version v2.0</footer>
+</body>
+</html>
+
