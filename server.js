@@ -69,13 +69,12 @@ app.use(session({
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-
-cookie: {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 24 * 60 * 60 * 1000
-}
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000
+    }
 }));
 
 app.use(express.static(path.join(__dirname, "public")));
@@ -204,7 +203,7 @@ app.get("/projects", async (req, res) => {
     try {
         const db = await getDatabase();
         const r = await db.query("SELECT * FROM projects ORDER BY year DESC");
-res.render("projects", { projects: r.rows, currentUser: req.session.user || null });
+        res.render("projects1", { projects: r.rows, currentUser: req.session.user || null });
     } catch (e) {
         console.error("Projects:", e.message);
         res.status(500).send("Unable to load projects");

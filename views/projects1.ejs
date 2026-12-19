@@ -1,0 +1,95 @@
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<style>
+.project-card {
+    background: #f4f7fb;
+    border-left: 6px solid #800000;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.project-card h3 {
+    color: #800000;
+    margin-top: 0;
+}
+
+.project-card p {
+    line-height: 1.6;
+}
+
+.project-button {
+    display: inline-block;
+    background: #800000;
+    color: white;
+    padding: 11px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.project-button:hover {
+    background: #5c0000;
+    color: white;
+}
+
+.section-title {
+    color: #800000;
+    border-bottom: 2px solid #800000;
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+</style><main><h2>Research Projects</h2><% if (currentUser && currentUser.role === "admin") { %>
+
+<p>
+<a href="/projects/add">Add New Project</a>
+</p>
+<% } %><!-- ========================================= --><!-- FEATURED COMPUTATIONAL RESEARCH PROJECT --><!-- ========================================= --><h2 class="section-title">Featured Research Project</h2><div class="project-card"><h3>AI-MOSQUITO-MOLECULAR</h3><p>
+<strong>Multi-Mechanism and Epigenetics-Informed Computational
+Simulation of Mosquito Insecticide Resistance</strong>
+</p><p>
+An integrated computational research platform combining genomics,
+allelic expression, genetic variation, metabolic resistance,
+cuticular mechanisms, epigenetic regulation and artificial
+intelligence to investigate and model insecticide resistance
+in malaria vectors.
+</p><p>
+<strong>Research components:</strong>
+</p><ul>
+<li>Genomics and resistance-associated genetic variation</li>
+<li>Allelic expression and regulatory mechanisms</li>
+<li>Epigenetic perspectives and molecular regulation</li>
+<li>Metabolic and cuticular resistance mechanisms</li>
+<li>Artificial intelligence and machine learning</li>
+<li>Integrated statistical modelling and simulation</li>
+<li>Scientific evaluation and validation</li>
+</ul><a class="project-button"
+href="/ai-mosquito-molecular/">
+Open Research Dashboard
+</a>
+
+</div><!-- ========================================= --><!-- DATABASE-DRIVEN RESEARCH PROJECTS --><!-- ========================================= --><h2 class="section-title">Other Research Projects</h2><% if (projects.length === 0) { %>
+
+<p>No additional projects available.</p><% } else { %>
+
+<ul><% projects.forEach(project => { %>
+
+<li><h3><%= project.title %></h3><p><%= project.description %></p><p>Year: <%= project.year %></p><% if (currentUser && currentUser.role === "admin") { %>
+
+<p>
+<a href="/projects/edit/<%= project.id %>">Edit</a>
+</p><form action="/projects/delete/<%= project.id %>" method="POST"
+      onsubmit="return confirm('Delete this project?');"><button type="submit">Delete</button>
+
+</form><% } %>
+
+</li><% }) %>
+
+</ul><% } %>
+
+<p>
+<a href="/admin">Back to Administrator Dashboard</a>
+</p></main><%- include("partials/footer") %>
