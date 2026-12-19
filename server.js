@@ -116,6 +116,14 @@ app.get("/about", (req, res) => {
 
 });
 
+app.get("/babsdigitalgate", (req, res) => {
+    res.sendFile(path.join(__dirname, "views", "babsdigitalgate.html"));
+});
+
+app.get("/babsdigitalgate-en", (req, res) => {
+    res.sendFile(path.join(__dirname, "views", "babsdigitalgate-en.html"));
+});
+
 
 app.get("/research", (req, res) => {
 

@@ -83,3 +83,59 @@ body nav a {
 body nav a:hover {
     background-color: #a52a2a !important;
 }
+
+/* BABS GLOBAL DIGITAL CENTRE */
+
+body nav a.babs-gate {
+    background: #641b2b !important;
+    color: #ffffff !important;
+    border: 2px solid #c69a45;
+    font-weight: bold;
+    padding: 12px 22px;
+    box-shadow: 0 4px 12px rgba(100,27,43,.25);
+}
+
+body nav a.babs-gate:hover {
+    background: #84283c !important;
+    border-color: #c69a45;
+    transform: translateY(-3px);
+}
+
+
+/* BABS FRONT-PAGE FEATURE */
+
+.babs-feature {
+    border: 2px solid #c69a45;
+    border-left: 7px solid #641b2b;
+    background: #fffaf5;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.babs-feature h2 {
+    color: #641b2b;
+    font-size: 25px;
+}
+
+.babs-feature h3 {
+    color: #800000;
+}
+
+.babs-home-button {
+    display: inline-block;
+    background: #641b2b;
+    color: #ffffff !important;
+    padding: 13px 25px;
+    margin-top: 15px;
+    border: 2px solid #c69a45;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.babs-home-button:hover {
+    background: #84283c;
+    transform: translateY(-3px);
+}
